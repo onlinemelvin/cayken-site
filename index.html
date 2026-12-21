@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CayKen · Small, useful apps</title>
-<meta name="description" content="CayKen is a small studio in the United States. We make iWill, the habit tracker that asks for photo proof; Haven, a calm home for your family's day; PageBee; and Postack.">
+<meta name="description" content="CayKen is a small studio in the United States. We make iWill, the habit tracker that asks for photo proof; Haven, a calm home for your family's day; PageBee, Postack and Referi.">
 <link rel="canonical" href="https://cayken.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cayken.io/">
 <meta property="og:title" content="CayKen · Small, useful apps">
-<meta property="og:description" content="We make iWill, Haven, PageBee and Postack.">
+<meta property="og:description" content="We make iWill, Haven, PageBee, Postack and Referi.">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317191B'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23FAF8F4' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -18,12 +18,13 @@
   "@type": "Organization",
   "name": "CayKen",
   "url": "https://cayken.io/",
-  "description": "A small studio that makes iWill, Haven, PageBee and Postack.",
+  "description": "A small studio that makes iWill, Haven, PageBee, Postack and Referi.",
   "brand": [
     { "@type": "Brand", "name": "iWill", "url": "https://getiwill.app/" },
     { "@type": "Brand", "name": "Haven", "url": "https://gohaven.app/" },
     { "@type": "Brand", "name": "PageBee", "url": "https://www.pagebee.com/" },
-    { "@type": "Brand", "name": "Postack", "url": "https://www.trypostack.com/" }
+    { "@type": "Brand", "name": "Postack", "url": "https://www.trypostack.com/" },
+    { "@type": "Brand", "name": "Referi", "url": "https://referi.net/" }
   ]
 }
 </script>
@@ -40,7 +41,8 @@ header{display:flex;align-items:center;gap:12px;padding:28px 0}
 .hero{padding:56px 0 40px}
 .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;max-width:14ch}
 .hero p{font-size:20px;color:var(--soft);margin:0;max-width:36em}
-.grid{list-style:none;padding:0;margin:24px 0 72px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid{list-style:none;padding:0;margin:24px 0 72px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
 .grid a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .15s ease,box-shadow .15s ease}
 .grid a:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(23,25,27,.08)}
@@ -94,6 +96,13 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
       <p>Drop one idea and Postack writes platform-ready posts in your voice, then schedules and publishes them.</p>
       <span class="for">For creators and founders</span>
       <span class="go">trypostack.com →</span>
+    </a></li>
+    <li><a href="https://referi.net/">
+      <span class="dot" style="background:#0E7490" aria-hidden="true">R</span>
+      <h2>Referi</h2>
+      <p>Get referred to top tech companies. Professionals ask for and give job referrals, earning points and reputation instead of cash.</p>
+      <span class="for">For job seekers and professionals</span>
+      <span class="go">referi.net →</span>
     </a></li>
   </ul>
 
