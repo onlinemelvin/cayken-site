@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://cayken.io/</loc><lastmod>2026-12-21</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cayken.io/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://cayken.io/blog/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://cayken.io/blog/building-haven-for-every-age/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://cayken.io/blog/how-we-build-small-apps/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://cayken.io/blog/why-haven-is-free-for-families/</loc><lastmod>2026-12-25</lastmod></url>
+</urlset>
