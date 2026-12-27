@@ -15,7 +15,7 @@ import { marked } from 'marked';
 const DOMAIN = 'https://cayken.io';
 const today = new Date().toISOString().slice(0, 10);
 const APPS = [
-  { key: 'haven', name: 'Haven', site: 'https://gohaven.app', posts: 'D:/haven/web/posts', color: '#2557E8' },
+  { key: 'haven', name: 'Haven', site: 'https://gohaven.app', posts: 'D:/haven/web/posts', color: '#163C8F' },
   { key: 'iwill', name: 'iWill', site: 'https://getiwill.app', posts: 'D:/iwill-legal-site/posts', color: '#0F9D7A' },
 ];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
