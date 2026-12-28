@@ -4,6 +4,7 @@ description: "Why we built Haven's kids' screen for the iPad already in your dra
 date: 2026-12-28
 author: "Haven Team"
 app: "haven"
+hero: /blog/why-haven-kids-screen-runs-on-your-ipad/hero.jpg
 ---
 
 When we started on the kids' side of [Haven](https://gohaven.app/), one question came up early and kept coming back: should there be a screen on the wall?

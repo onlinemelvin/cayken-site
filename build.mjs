@@ -8,7 +8,8 @@
 // The apps' posts are read from their own site folders on this machine (D:/haven/web/posts and
 // D:/iwill-legal-site/posts): only what those sites show (no drafts, nothing dated ahead).
 // Front matter: title, description, date (YYYY-MM-DD), author ("CayKen" or "Haven Team"), app
-// ("studio", "haven"); draft: true hides a post.
+// ("studio", "haven"), hero (optional: a 1200×630 picture's path on this site, e.g. /blog/<slug>/hero.jpg,
+// shown above the post and used as its social preview); draft: true hides a post.
 import fs from 'node:fs';
 import { marked } from 'marked';
 
@@ -63,15 +64,16 @@ table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-
 .tag{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:1px}
 article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 28px}
 .by{color:var(--soft);font-size:15px;margin:0 0 20px}
+.hero{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;margin:0 0 24px}
 footer{padding:28px 0 48px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 22px}footer a{color:var(--muted);text-decoration:none;font-weight:600}footer span{margin-right:auto}
 @media (max-width:640px){article{padding:22px 18px}}
 @media (prefers-reduced-motion:reduce){.posts a{transition:none}.posts a:hover{transform:none}}`;
 
 const icon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317191B'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23FAF8F4' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E`;
-const head = ({ title, description, url, type = 'website', ld }) => `<!DOCTYPE html>
+const head = ({ title, description, url, type = 'website', ld, image }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="${type}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:site_name" content="CayKen">
+<meta property="og:type" content="${type}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:site_name" content="CayKen">${image ? `<meta property="og:image" content="${DOMAIN}${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${DOMAIN}${image}">` : ''}
 <meta name="theme-color" content="#FAF8F4"><link rel="icon" href="${icon}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <style>${STYLE}</style></head><body><div class="wrap">
 <header><a href="/" aria-label="CayKen home"><span class="mark" aria-hidden="true">C</span><span class="name">CayKen</span></a><nav><a href="/#apps">Apps</a><a href="/blog/">Blog</a></nav></header>`;
@@ -94,7 +96,7 @@ for (const p of posts) {
   const url = `${DOMAIN}/blog/${p.slug}/`;
   const app = appOf(p);
   const author = p.author === 'Haven Team' ? { '@type': 'Organization', name: 'Haven Team', url: 'https://gohaven.app/about/', parentOrganization: org } : org;
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated ?? p.date, mainEntityOfPage: url, author, publisher: org };
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated ?? p.date, mainEntityOfPage: url, author, publisher: org, ...(p.hero ? { image: `${DOMAIN}${p.hero}` } : {}) };
   // Below each post: the app's own blog first (a Haven post leads to Haven's), then the others.
   const more = [
     ...(app ? fromApps.filter((a) => a.key === app.key && a.items.length).map((a) => `<p class="kicker">More from the <a href="${a.site}/blog/">${a.name} blog</a></p><ul class="posts">${a.items.slice(0, 3).map(appItem(a)).join('')}</ul>`) : []),
@@ -103,8 +105,8 @@ for (const p of posts) {
   fs.mkdirSync(`blog/${p.slug}`, { recursive: true });
   fs.writeFileSync(
     `blog/${p.slug}/index.html`,
-    head({ title: `${p.title} · CayKen`, description: p.description, url, type: 'article', ld }) +
-      `<main><article><p class="meta">${longDate(p.date)}</p><h1>${esc(p.title)}</h1><p class="by">By ${app ? `<a href="${app.site}/about/">${esc(p.author)}</a>` : esc(p.author || 'CayKen')}${app ? ` · <a href="${app.site}/">${app.name}</a>, a CayKen app` : ''}</p>${marked.parse(p.body)}</article>${more}</main>` +
+    head({ title: `${p.title} · CayKen`, description: p.description, url, type: 'article', ld, image: p.hero }) +
+      `<main><article><p class="meta">${longDate(p.date)}</p><h1>${esc(p.title)}</h1><p class="by">By ${app ? `<a href="${app.site}/about/">${esc(p.author)}</a>` : esc(p.author || 'CayKen')}${app ? ` · <a href="${app.site}/">${app.name}</a>, a CayKen app` : ''}</p>${p.hero ? `<img class="hero" src="${esc(p.hero)}" width="1200" height="630" alt="">` : ''}${marked.parse(p.body)}</article>${more}</main>` +
       foot,
   );
 }
